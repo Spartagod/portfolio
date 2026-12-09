@@ -1,0 +1,143 @@
+/* ##########################################################
+   rail.css — rail vert de progression (côté droit)
+   ########################################################## */
+
+
+/* ==========================================================
+   RAIL : ligne, remplissage et compteur
+   ========================================================== */
+
+.rail {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right, 0px));
+  top: 20vh;
+  height: 60vh;
+  width: 16px;
+  z-index: 120;
+}
+
+.rail-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--line);
+}
+
+.rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--a);
+  box-shadow: 0 0 8px var(--a);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.rail-pct {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.rail-pct::before {
+  content: "scan ";
+}
+
+
+/* ==========================================================
+   POINT LUMINEUX ET SA TRAÎNÉE
+   ========================================================== */
+
+.rail-node {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 13px;
+  height: 13px;
+  margin: -6.5px 0 0 -6.5px;
+  border-radius: 50%;
+  background: var(--a);
+  box-shadow: 0 0 14px var(--a), 0 0 30px var(--a);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Traînée derrière le point (au-dessus quand on descend) */
+.rail-node::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 2px;
+  height: 80px;
+  margin-left: -1px;
+  background: linear-gradient(transparent, var(--a));
+}
+
+/* Quand on remonte, la traînée passe en dessous */
+.rail.up .rail-node::before {
+  bottom: auto;
+  top: 100%;
+  background: linear-gradient(var(--a), transparent);
+}
+
+
+/* ==========================================================
+   REPÈRES DES SECTIONS
+   ========================================================== */
+
+.rail-dot {
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  padding: 0;
+  border: 1px solid var(--a);
+  background: var(--bg);
+  z-index: 1;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.rail-dot.on {
+  background: var(--a);
+  box-shadow: 0 0 10px var(--a);
+}
+
+/* Nom de la section, affiché pour le repère actif ou survolé */
+.rail-dot span {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  font-size: 0.7rem;
+  color: var(--a);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(8px, -50%);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.rail-dot.on span,
+.rail-dot:hover span {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+
+/* ==========================================================
+   RESPONSIVE (caché sur téléphone)
+   ========================================================== */
+
+@media (max-width:760px) {
+  .rail {
+    display: none;
+  }
+}

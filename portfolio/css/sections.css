@@ -1,0 +1,428 @@
+/* ##########################################################
+   sections.css — accueil, à propos, compétences, parcours, terminal, contact
+   ########################################################## */
+
+
+/* ==========================================================
+   ACCUEIL (hero)
+   ========================================================== */
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.pr {
+  color:var(--muted);
+  font-size:.9rem;
+}
+
+.pr b {
+  color:var(--a);
+}
+
+.cur::after {
+  content:"█";
+  color:var(--a);
+  animation:bl 1s steps(1) infinite;
+}
+
+@keyframes bl {
+  50% {
+    opacity:0;
+  }
+}
+
+h1 {
+  font-size:clamp(2.4rem,10vw,7rem);
+  line-height:1;
+  font-weight:800;
+  margin:16px 0;
+  position:relative;
+  color:var(--a);
+  text-shadow:0 0 22px color-mix(in srgb,var(--a) 55%,transparent);
+  letter-spacing:-2px;
+}
+
+h1 .g {
+  display:inline-block;
+  white-space:pre;
+}
+
+h1.gl::before,h1.gl::after {
+  content:attr(data-t);
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  text-shadow:none;
+}
+
+h1.gl::before {
+  color:#00e5ff;
+  transform:translate(3px,0);
+  clip-path:inset(0 0 100% 0);
+  animation:gl 3s infinite steps(1);
+}
+
+h1.gl::after {
+  color:var(--b);
+  transform:translate(-3px,0);
+  clip-path:inset(100% 0 0 0);
+  animation:gl 3s infinite steps(1) reverse;
+}
+
+@keyframes gl {
+  0%,88% {
+    clip-path:inset(0 0 100% 0);
+  }
+  90% {
+    clip-path:inset(15% 0 55% 0);
+  }
+  93% {
+    clip-path:inset(60% 0 10% 0);
+  }
+  96% {
+    clip-path:inset(35% 0 35% 0);
+  }
+}
+
+.role {
+  color:var(--b);
+  letter-spacing:3px;
+  font-size:.85rem;
+}
+
+.hero p.tg {
+  color:var(--muted);
+  max-width:580px;
+  margin-top:6px;
+}
+
+.cta {
+  display:flex;
+  gap:14px;
+  margin-top:32px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  display:inline-block;
+  padding:13px 24px;
+  border:1px solid var(--a);
+  color:var(--a);
+  font-size:.82rem;
+  background:transparent;
+  transition:background .2s,color .2s,box-shadow .2s;
+}
+
+.btn::before {
+  content:"$ ";
+}
+
+.btn:hover,.btn.main {
+  background:var(--a);
+  color:var(--bg);
+  box-shadow:0 0 22px var(--a);
+}
+
+
+/* ==========================================================
+   TITRES DE SECTION
+   ========================================================== */
+
+h2 {
+  font-size:clamp(1.4rem,4vw,2.4rem);
+  margin-bottom:30px;
+  color:var(--a);
+}
+
+h2 i {
+  color:var(--muted);
+  font-style:normal;
+  margin-right:10px;
+  font-size:.6em;
+}
+
+h2 b::before {
+  content:"# ";
+}
+
+
+/* Soulignement laser sous chaque titre (animé par la variable --u) */
+h2::after {
+  content: "";
+  display: block;
+  width: min(100%, 260px);
+  height: 2px;
+  margin-top: 14px;
+  background: linear-gradient(90deg, var(--a), transparent);
+  box-shadow: 0 0 10px var(--a);
+  transform-origin: left;
+  transform: scaleX(var(--u, 1));
+}
+
+
+/* ==========================================================
+   FENÊTRES DE TERMINAL (style macOS)
+   ========================================================== */
+
+.win {
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  border:1px solid var(--line);
+  overflow:hidden;
+  backdrop-filter:blur(6px);
+}
+
+.win .tb {
+  display:flex;
+  gap:7px;
+  padding:9px 14px;
+  border-bottom:1px solid var(--line);
+  align-items:center;
+  color:var(--muted);
+  font-size:.74rem;
+}
+
+.win .tb s {
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--b);
+  text-decoration:none;
+}
+
+.win .tb s:nth-child(2) {
+  background:#ffbd2e;
+}
+
+.win .tb s:nth-child(3) {
+  background:var(--a);
+}
+
+.win .bd {
+  padding:22px;
+  color:var(--muted);
+}
+
+.win .bd p {
+  margin-bottom:12px;
+}
+
+.win .bd b {
+  color:var(--a);
+}
+
+
+/* ==========================================================
+   À PROPOS ET CHIFFRES CLÉS
+   ========================================================== */
+
+.about {
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:22px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.stat {
+  border:1px solid var(--line);
+  padding:18px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  transition:border-color .2s,box-shadow .2s;
+}
+
+.stat:hover {
+  border-color:var(--a);
+  box-shadow:0 0 16px color-mix(in srgb,var(--a) 35%,transparent);
+}
+
+.stat b {
+  display:block;
+  font-size:2rem;
+  color:var(--a);
+}
+
+.stat span {
+  font-size:.78rem;
+  color:var(--muted);
+}
+
+
+/* ==========================================================
+   COMPÉTENCES (tableau nmap)
+   ========================================================== */
+
+.scan {
+  width:100%;
+  border-collapse:collapse;
+  font-size:.88rem;
+}
+
+.scan th {
+  text-align:left;
+  color:var(--muted);
+  font-weight:400;
+  padding:6px 10px;
+  border-bottom:1px solid var(--line);
+}
+
+.scan td {
+  padding:9px 10px;
+  border-bottom:1px solid var(--line);
+}
+
+.scan .st {
+  color:var(--a);
+}
+
+.scan .chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.scan .chips span {
+  border:1px solid rgba(0,255,102,.35);
+  background:rgba(0,255,102,.06);
+  color:var(--a);
+  padding:2px 10px;
+  font-size:12px;
+}
+
+
+/* ==========================================================
+   PARCOURS (style git log)
+   ========================================================== */
+
+.tl {
+  position:relative;
+  padding-left:30px;
+}
+
+.tl .ln {
+  position:absolute;
+  left:4px;
+  top:6px;
+  bottom:6px;
+  width:2px;
+  background:var(--a);
+  box-shadow:0 0 8px var(--a);
+  transform-origin:top;
+}
+
+.it {
+  position:relative;
+  margin-bottom:34px;
+}
+
+.it::before {
+  content:"";
+  position:absolute;
+  left:-33px;
+  top:7px;
+  width:10px;
+  height:10px;
+  background:var(--bg);
+  border:2px solid var(--a);
+}
+
+.it em {
+  font-style:normal;
+  color:var(--b);
+  font-size:.78rem;
+}
+
+.it em u {
+  color:#ffbd2e;
+  text-decoration:none;
+}
+
+.it h3 {
+  margin:3px 0;
+  color:var(--a);
+}
+
+.it p {
+  color:var(--muted);
+}
+
+
+/* ==========================================================
+   TERMINAL INTERACTIF
+   ========================================================== */
+
+.term {
+  height:340px;
+  overflow:auto;
+  font-size:.86rem;
+  color:var(--text);
+}
+
+.term .row {
+  display:flex;
+  gap:8px;
+}
+
+.term .row b {
+  color:var(--a);
+}
+
+.term input {
+  flex:1;
+  min-width:0;
+  background:none;
+  border:0;
+  outline:0;
+  color:var(--a);
+  font:inherit;
+}
+
+.term .e {
+  color:var(--b);
+}
+
+.term .m {
+  color:var(--muted);
+}
+
+
+/* ==========================================================
+   CONTACT
+   ========================================================== */
+
+.contact {
+  text-align:center;
+  padding-bottom:110px;
+}
+
+.big {
+  font-size:clamp(2.2rem,8.5vw,6rem);
+  font-weight:800;
+  line-height:1.02;
+  margin-bottom:22px;
+  color:var(--a);
+  text-shadow:0 0 22px color-mix(in srgb,var(--a) 50%,transparent);
+}
+
+.contact p {
+  color:var(--muted);
+  margin-bottom:28px;
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width:760px) {
+  .about {
+    grid-template-columns:1fr;
+  }
+}

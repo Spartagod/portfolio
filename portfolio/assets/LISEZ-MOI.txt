@@ -1,0 +1,4 @@
+Mets ici ton CV au format PDF, avec le nom exact : cv.pdf
+
+Le bouton "cat cv.pdf" de l'accueil du portfolio le téléchargera.
+(Si le fichier n'existe pas, le bouton ne téléchargera rien.)

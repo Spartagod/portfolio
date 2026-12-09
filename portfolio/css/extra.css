@@ -1,0 +1,152 @@
+/* ##########################################################
+   extra.css — expertise, certifications, centres d'intérêt
+   ########################################################## */
+
+
+/* ==========================================================
+   GRILLE COMMUNE
+   ========================================================== */
+
+.xgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+
+/* ==========================================================
+   CARTES D'EXPERTISE ET D'INTÉRÊTS
+   ========================================================== */
+
+.xcard {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+.xcard:hover {
+  border-color: var(--a);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--a) 22%, transparent);
+  transform: translateY(-4px);
+}
+
+.xnum {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--b);
+}
+
+.xcard h3 {
+  margin: 12px 0 8px;
+  font-size: 1.15rem;
+  color: var(--a);
+}
+
+.xcard h3::before {
+  content: "> ";
+}
+
+.xcard.plain h3 {
+  margin-top: 0;
+}
+
+.xcard p {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.xcard .t {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.xcard .t span {
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  font-size: 0.7rem;
+  color: var(--a);
+}
+
+
+/* ==========================================================
+   CERTIFICATIONS
+   ========================================================== */
+
+.cert {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+.cert:hover {
+  border-color: var(--a);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--a) 22%, transparent);
+  transform: translateY(-4px);
+}
+
+.cert-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--a);
+  font-size: 1.3rem;
+  color: var(--a);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--a) 30%, transparent);
+}
+
+.cert-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cert-body h3 {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.cert-body p {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.pill {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.pill.done {
+  color: var(--a);
+}
+
+.pill.wip {
+  color: #ffbd2e;
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width:760px) {
+  .cert {
+    flex-wrap: wrap;
+  }
+}

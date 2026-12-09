@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tom Koulmann // Portfolio</title>
+
+  <!-- Le design est découpé en 3 fichiers (voir README.md) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/rail.css">
+  <link rel="stylesheet" href="css/extra.css">
+</head>
+
+<body>
+
+  <!-- ===== ÉCRAN DE DÉMARRAGE (disparaît tout seul) ===== -->
+  <div id="boot">
+    <div id="bt"></div>
+    <div id="grant">ACCESS GRANTED</div>
+  </div>
+
+  <!-- ===== ÉLÉMENTS FIXES : barre de progression, curseur, fond ===== -->
+  <div class="prog" id="pg"></div>
+  <div class="dot" id="dot"></div>
+  <div class="ring" id="ring"></div>
+  <canvas id="gl3"></canvas>
+  <div id="glow"></div>
+
+  <!-- ===== RAIL DE SCROLL (côté droit, rempli par js/scrollrail.js) ===== -->
+  <aside class="rail" id="rail" aria-label="Progression de la page">
+    <div class="rail-line"><i class="rail-fill" id="railFill"></i></div>
+    <div id="railDots"></div>
+    <div class="rail-node" id="railNode"></div>
+    <div class="rail-pct" id="railPct">000%</div>
+  </aside>
+
+
+  <!-- ===== EN-TÊTE ET MENU ===== -->
+  <header>
+    <div class="logo" id="logo"></div>
+
+    <nav>
+      <a href="#apropos">about</a>
+      <a href="#expertise">expertise</a>
+      <a href="#skills">scan</a>
+      <a href="#projets">tech2</a>
+      <a href="#projets-tech1">tech1</a>
+      <a href="#parcours">log</a>
+      <a href="#certifs">certifs</a>
+      <a href="#perso">perso</a>
+      <a href="#terminal">bash</a>
+      <a href="#contact">ssh</a>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- ===== ACCUEIL ===== -->
+    <section class="hero" id="accueil">
+      <div class="pr" id="pr"></div>
+      <h1 id="name" class="gl"></h1>
+      <div class="role" id="role"></div>
+      <p class="tg" id="tag"></p>
+
+      <div class="cta">
+        <a class="btn main" href="#projets">ls ./projets</a>
+        <a class="btn" href="#contact">ssh contact</a>
+        <a class="btn" id="cvBtn" href="assets/cv.pdf" download>cat cv.pdf</a>
+      </div>
+    </section>
+
+
+    <!-- ===== À PROPOS ===== -->
+    <section id="apropos">
+      <h2 data-s="cat about.md"><i></i><b></b></h2>
+
+      <div class="about">
+        <div class="win">
+          <div class="tb"><s></s><s></s><s></s>&nbsp;about.md</div>
+          <div class="bd" id="about"></div>
+        </div>
+
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+
+    <!-- ===== EXPERTISE (3 blocs, rempli par js/render.js) ===== -->
+    <section id="expertise">
+      <h2 data-s="ls ./expertise"><i></i><b></b></h2>
+      <div class="xgrid" id="exp"></div>
+    </section>
+
+
+    <!-- ===== COMPÉTENCES ===== -->
+    <section id="skills">
+      <h2 data-s="nmap -sV skills"><i></i><b></b></h2>
+
+      <div class="win">
+        <div class="bd" style="padding:8px 12px;overflow-x:auto">
+          <table class="scan">
+            <thead>
+              <tr><th>PORT</th><th>STATE</th><th>CATÉGORIE</th><th>TECHNOLOGIES UTILISÉES</th></tr>
+            </thead>
+            <tbody id="sk"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== PROJETS : une section (carrousel) par groupe ===== -->
+    <!-- Créées par js/render.js à partir de projectGroups (js/data.js) : Tech 2, puis Tech 1 -->
+    <div id="projectSections"></div>
+
+
+    <!-- ===== PARCOURS ===== -->
+    <section id="parcours">
+      <h2 data-s="git log --parcours"><i></i><b></b></h2>
+
+      <div class="tl">
+        <div class="ln" id="ln"></div>
+        <div id="tl"></div>
+      </div>
+    </section>
+
+
+    <!-- ===== CERTIFICATIONS ===== -->
+    <section id="certifs">
+      <h2 data-s="cat certifications.txt"><i></i><b></b></h2>
+      <div class="xgrid" id="certs"></div>
+    </section>
+
+
+    <!-- ===== CENTRES D'INTÉRÊT ===== -->
+    <section id="perso">
+      <h2 data-s="cat ~/.interets"><i></i><b></b></h2>
+      <div class="xgrid" id="interests"></div>
+    </section>
+
+
+    <!-- ===== TERMINAL INTERACTIF ===== -->
+    <section id="terminal">
+      <h2 data-s="./terminal --interactif"><i></i><b></b></h2>
+
+      <div class="win">
+        <div class="tb"><s></s><s></s><s></s>&nbsp;bash — tape « help »</div>
+
+        <div class="bd term" id="tm">
+          <div id="out"></div>
+          <div class="row">
+            <span><b>visiteur@portfolio</b>:~$</span>
+            <input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="terminal">
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+      <div class="pr" style="margin-bottom:16px" id="ssh"></div>
+      <div class="big" id="big"></div>
+      <p id="ct"></p>
+      <div class="cta" style="justify-content:center" id="links"></div>
+    </section>
+
+  </main>
+
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer id="foot"></footer>
+
+
+  <!-- ===== LIBRAIRIE GSAP (chargée depuis internet) ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- ===== TON CODE (l'ordre est important) ===== -->
+  <script src="js/data.js"></script>        <!-- ton contenu : le fichier à modifier -->
+  <script src="js/utils.js"></script>       <!-- petites fonctions utiles -->
+  <script src="js/render.js"></script>      <!-- injecte le contenu dans la page -->
+  <script src="js/background.js"></script>  <!-- lignes verticales du fond -->
+  <script src="js/terminal.js"></script>    <!-- terminal interactif -->
+  <script src="js/carousel.js"></script>    <!-- carrousel des projets -->
+  <script src="js/scrollrail.js"></script>  <!-- rail vert de scroll -->
+  <script src="js/animations.js"></script>  <!-- animations GSAP -->
+  <script src="js/main.js"></script>        <!-- démarrage -->
+
+</body>
+</html>
