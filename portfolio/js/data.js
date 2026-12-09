@@ -269,8 +269,8 @@ const DATA = {
   /* ---------- Contact ---------- */
   contact: "Un stage, une alternance, un CTF en équipe ?",
   links: [
-    { label: "mail",     url: "mailto:ton@email.com" },       // à remplacer
-    { label: "github",   url: "https://github.com/" },        // à remplacer
+    { label: "mail",     url: "mailto:tomkoulmann@gmail.com" },
+    { label: "github",   url: "https://github.com/Spartagod" },
     { label: "linkedin", url: "https://linkedin.com/" }       // à remplacer
   ]
 };
